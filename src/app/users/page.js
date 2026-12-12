@@ -139,15 +139,15 @@ export default function Users() {
               </span>
             </Card.Header>
             <Card.Body css={{ pt: 0 }}>
-              <div className="flex p-1 text-xs">
+              <div className="flex justify-between p-1 text-xs">
                 <label className="text-gray-400">Check-up: </label>
                 <p className="text-gray-600 font-semibold">Dr. Laura Adams</p>
               </div>
-              <div className="flex p-1 text-xs">
+              <div className="flex justify-between p-1 text-xs">
                 <label className="text-gray-400">Date: </label>
                 <p className="text-gray-600 font-semibold">September 9, 2024</p>
               </div>
-              <div className="flex p-1 text-xs">
+              <div className="flex justify-between p-1 text-xs">
                 <label className="text-gray-400">Time: </label>
                 <p className="text-gray-600 font-semibold">9:45 AM</p>
               </div>
