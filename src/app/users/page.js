@@ -14,8 +14,9 @@ import {
   Divider,
 } from "@nextui-org/react";
 import { styled } from "@mui/system";
-import React from "react";
+import React, { useState } from "react";
 import { BiEdit } from "react-icons/bi";
+import PatientSummary from "../components/PatientSummary";
 
 const MetallicGlossyHeader = styled(Card.Header)`
   background-image: linear-gradient(
@@ -35,7 +36,14 @@ const MetallicGlossyHeader = styled(Card.Header)`
   border-top-right-radius: 8px;
 `;
 
+const TABS = [
+  { id: "summary", label: "Summary" },
+  { id: "billing", label: "Billing" },
+];
+
 export default function Users() {
+  const [activeTab, setActiveTab] = useState("summary");
+
   return (
     <section className="p-2">
       <div className="grid gap-3 grid-cols-1 md:grid-cols-4">
@@ -154,235 +162,277 @@ export default function Users() {
             </Card.Body>
           </Card>
         </div>
-        <div className="col-span-2">
-          {/* Patient Coverage */}
-          <Card css={{ marginBottom: 10 }}>
-            <Card.Header css={{ padding: "$xs $sm" }}>
-              <Text b style={{ color: "#071236" }}>
-                Patient Coverage
-              </Text>
-            </Card.Header>
-            <Card.Divider />
-            <Card.Body css={{ padding: "$xs $sm" }}>
-              <div className="p-1 text-xs">
-                <span className="font-semibold text-teal-700">
-                  Jessica Taylor
-                </span>
-                <span className="text-gray-400">
-                  {" "}
-                  - Patient is the guarantor
-                </span>
-              </div>
-              <div className="flex flex-wrap justify-between gap-x-4 p-1 text-xs">
-                <span className="font-semibold text-teal-700">
-                  Epic Us Healthcare - Point Of Service
-                </span>
-                <span className="text-gray-400">
-                  Effective from{" "}
-                  <span className="text-gray-600 font-semibold">1/1/2012</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 text-xs">
-                <div className="flex justify-between p-1">
-                  <label className="text-gray-400">Phone:</label>
-                  <p className="text-gray-600 font-semibold">608-555-9000</p>
-                </div>
-                <div className="flex justify-between p-1">
-                  <label className="text-gray-400">Fax:</label>
-                  <p className="text-gray-600 font-semibold">608-555-9500</p>
-                </div>
-                <div className="flex justify-between p-1">
-                  <label className="text-gray-400">Group:</label>
-                  <p className="text-gray-600 font-semibold">Gold</p>
-                </div>
-                <div className="flex justify-between p-1">
-                  <label className="text-gray-400">Group #:</label>
-                  <p className="text-gray-600 font-semibold">1500</p>
-                </div>
-                <div className="flex justify-between p-1">
-                  <label className="text-gray-400">Subscriber:</label>
-                  <p className="text-gray-600 font-semibold">Jessica Taylor</p>
-                </div>
-                <div className="flex justify-between p-1">
-                  <label className="text-gray-400">Subscriber #:</label>
-                  <p className="text-gray-600 font-semibold">12398987</p>
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
-
-          {/* Visits */}
-          <Card css={{ marginBottom: 10 }}>
-            <Card.Header css={{ padding: "$xs $sm" }}>
-              <Text className="font-semibold">Visits</Text>
-            </Card.Header>
-            <Card.Divider />
-            <Card.Body className="visits" css={{ padding: 0 }}>
-              <Table
-                striped
-                sticked
-                lined
-                compact
-                shadow={false}
-                borderWeight={0}
-                css={{
-                  height: "auto",
-                  minWidth: "100%",
-                  paddingTop: 10,
-                }}
-                aria-label="Example table with static content"
+        <div className="min-w-0 md:col-span-3">
+          <div
+            role="tablist"
+            aria-label="Patient record"
+            className="mb-3 inline-flex overflow-hidden rounded-lg bg-white shadow"
+          >
+            {TABS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                id={`${id}-tab`}
+                aria-selected={activeTab === id}
+                aria-controls={`${id}-panel`}
+                onClick={() => setActiveTab(id)}
+                className={`px-8 py-2 text-sm font-semibold ${
+                  activeTab === id
+                    ? "bg-teal-700 text-white"
+                    : "text-gray-600 hover:bg-gray-100"
+                }`}
               >
-                <Table.Header>
-                  <Table.Column hideHeader>Date</Table.Column>
-                  <Table.Column hideHeader>NAME</Table.Column>
-                  <Table.Column>INSURANCE</Table.Column>
-                  <Table.Column>SELF-PAY</Table.Column>
-                </Table.Header>
-                <Table.Body>
-                  <Table.Row key="1">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>Tony Reichert</Table.Cell>
-                    <Table.Cell>120.00</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="2">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>Zoey Lang</Table.Cell>
-                    <Table.Cell>23.54</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="3">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>Jane Fisher</Table.Cell>
-                    <Table.Cell>89.10</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="4">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>William Howard</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                </Table.Body>
-              </Table>
-            </Card.Body>
-          </Card>
+                {label}
+              </button>
+            ))}
+          </div>
 
-          {/* Payments */}
-          <Card css={{ marginBottom: 10 }}>
-            <Card.Header css={{ padding: "$xs $sm" }}>
-              <Text b style={{ color: "#071236" }}>
-                Payments
-              </Text>
-            </Card.Header>
-            <Card.Divider />
-            <Card.Body className="visits" css={{ padding: 0 }}>
-              <Table
-                striped
-                sticked
-                lined
-                compact
-                shadow={false}
-                borderWeight={0}
-                css={{
-                  height: "auto",
-                  minWidth: "100%",
-                  paddingTop: 10,
-                }}
-              >
-                <Table.Header>
-                  <Table.Column>DATE</Table.Column>
-                  <Table.Column>TYPE</Table.Column>
-                  <Table.Column>PRICE</Table.Column>
-                  <Table.Column>PAYMENT METHOD</Table.Column>
-                </Table.Header>
-                <Table.Body>
-                  <Table.Row key="1">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>CO-PAYMENT</Table.Cell>
-                    <Table.Cell>89.10</Table.Cell>
-                    <Table.Cell>CREDIT CARD</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="2">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>CO-PAYMENT</Table.Cell>
-                    <Table.Cell>89.10</Table.Cell>
-                    <Table.Cell>CREDIT CARD</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="3">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>CO-PAYMENT</Table.Cell>
-                    <Table.Cell>89.10</Table.Cell>
-                    <Table.Cell>CREDIT CARD</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="4">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>CO-PAYMENT</Table.Cell>
-                    <Table.Cell>89.10</Table.Cell>
-                    <Table.Cell>CREDIT CARD</Table.Cell>
-                  </Table.Row>
-                </Table.Body>
-              </Table>
-            </Card.Body>
-          </Card>
+          <div
+            role="tabpanel"
+            id="summary-panel"
+            aria-labelledby="summary-tab"
+            hidden={activeTab !== "summary"}
+          >
+            <PatientSummary />
+          </div>
 
-          {/* Statements */}
-          <Card css={{ marginBottom: 10 }}>
-            <Card.Header css={{ padding: "$xs $sm" }}>
-              <Text b style={{ color: "#071236" }}>
-                Statements
-              </Text>
-            </Card.Header>
-            <Card.Divider />
-            <Card.Body className="visits" css={{ padding: 0 }}>
-              <Table
-                striped
-                sticked
-                lined
-                compact
-                shadow={false}
-                borderWeight={0}
-                css={{
-                  height: "auto",
-                  minWidth: "100%",
-                  paddingTop: 10,
-                }}
-              >
-                <Table.Header>
-                  <Table.Column>Date</Table.Column>
-                  <Table.Column>INVOICE</Table.Column>
-                  <Table.Column>CHARGED</Table.Column>
-                  <Table.Column>OUTSTANDING</Table.Column>
-                </Table.Header>
-                <Table.Body>
-                  <Table.Row key="1">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>514792</Table.Cell>
-                    <Table.Cell>99.99</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="2">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>514792</Table.Cell>
-                    <Table.Cell>99.99</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="3">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>514792</Table.Cell>
-                    <Table.Cell>99.99</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                  <Table.Row key="4">
-                    <Table.Cell>01/16/2012</Table.Cell>
-                    <Table.Cell>514792</Table.Cell>
-                    <Table.Cell>99.99</Table.Cell>
-                    <Table.Cell>00.00</Table.Cell>
-                  </Table.Row>
-                </Table.Body>
-              </Table>
-            </Card.Body>
-          </Card>
+          <div
+            role="tabpanel"
+            id="billing-panel"
+            aria-labelledby="billing-tab"
+            hidden={activeTab !== "billing"}
+            className="lg:w-2/3"
+          >
+            {/* Patient Coverage */}
+            <Card css={{ marginBottom: 10 }}>
+              <Card.Header css={{ padding: "$xs $sm" }}>
+                <Text b style={{ color: "#071236" }}>
+                  Patient Coverage
+                </Text>
+              </Card.Header>
+              <Card.Divider />
+              <Card.Body css={{ padding: "$xs $sm" }}>
+                <div className="p-1 text-xs">
+                  <span className="font-semibold text-teal-700">
+                    Jessica Taylor
+                  </span>
+                  <span className="text-gray-400">
+                    {" "}
+                    - Patient is the guarantor
+                  </span>
+                </div>
+                <div className="flex flex-wrap justify-between gap-x-4 p-1 text-xs">
+                  <span className="font-semibold text-teal-700">
+                    Epic Us Healthcare - Point Of Service
+                  </span>
+                  <span className="text-gray-400">
+                    Effective from{" "}
+                    <span className="text-gray-600 font-semibold">1/1/2012</span>
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 text-xs">
+                  <div className="flex justify-between p-1">
+                    <label className="text-gray-400">Phone:</label>
+                    <p className="text-gray-600 font-semibold">608-555-9000</p>
+                  </div>
+                  <div className="flex justify-between p-1">
+                    <label className="text-gray-400">Fax:</label>
+                    <p className="text-gray-600 font-semibold">608-555-9500</p>
+                  </div>
+                  <div className="flex justify-between p-1">
+                    <label className="text-gray-400">Group:</label>
+                    <p className="text-gray-600 font-semibold">Gold</p>
+                  </div>
+                  <div className="flex justify-between p-1">
+                    <label className="text-gray-400">Group #:</label>
+                    <p className="text-gray-600 font-semibold">1500</p>
+                  </div>
+                  <div className="flex justify-between p-1">
+                    <label className="text-gray-400">Subscriber:</label>
+                    <p className="text-gray-600 font-semibold">Jessica Taylor</p>
+                  </div>
+                  <div className="flex justify-between p-1">
+                    <label className="text-gray-400">Subscriber #:</label>
+                    <p className="text-gray-600 font-semibold">12398987</p>
+                  </div>
+                </div>
+              </Card.Body>
+            </Card>
+
+            {/* Visits */}
+            <Card css={{ marginBottom: 10 }}>
+              <Card.Header css={{ padding: "$xs $sm" }}>
+                <Text className="font-semibold">Visits</Text>
+              </Card.Header>
+              <Card.Divider />
+              <Card.Body className="visits" css={{ padding: 0 }}>
+                <Table
+                  striped
+                  sticked
+                  lined
+                  compact
+                  shadow={false}
+                  borderWeight={0}
+                  css={{
+                    height: "auto",
+                    minWidth: "100%",
+                    paddingTop: 10,
+                  }}
+                  aria-label="Example table with static content"
+                >
+                  <Table.Header>
+                    <Table.Column hideHeader>Date</Table.Column>
+                    <Table.Column hideHeader>NAME</Table.Column>
+                    <Table.Column>INSURANCE</Table.Column>
+                    <Table.Column>SELF-PAY</Table.Column>
+                  </Table.Header>
+                  <Table.Body>
+                    <Table.Row key="1">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>Tony Reichert</Table.Cell>
+                      <Table.Cell>120.00</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="2">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>Zoey Lang</Table.Cell>
+                      <Table.Cell>23.54</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="3">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>Jane Fisher</Table.Cell>
+                      <Table.Cell>89.10</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="4">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>William Howard</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                  </Table.Body>
+                </Table>
+              </Card.Body>
+            </Card>
+
+            {/* Payments */}
+            <Card css={{ marginBottom: 10 }}>
+              <Card.Header css={{ padding: "$xs $sm" }}>
+                <Text b style={{ color: "#071236" }}>
+                  Payments
+                </Text>
+              </Card.Header>
+              <Card.Divider />
+              <Card.Body className="visits" css={{ padding: 0 }}>
+                <Table
+                  striped
+                  sticked
+                  lined
+                  compact
+                  shadow={false}
+                  borderWeight={0}
+                  css={{
+                    height: "auto",
+                    minWidth: "100%",
+                    paddingTop: 10,
+                  }}
+                >
+                  <Table.Header>
+                    <Table.Column>DATE</Table.Column>
+                    <Table.Column>TYPE</Table.Column>
+                    <Table.Column>PRICE</Table.Column>
+                    <Table.Column>PAYMENT METHOD</Table.Column>
+                  </Table.Header>
+                  <Table.Body>
+                    <Table.Row key="1">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>CO-PAYMENT</Table.Cell>
+                      <Table.Cell>89.10</Table.Cell>
+                      <Table.Cell>CREDIT CARD</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="2">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>CO-PAYMENT</Table.Cell>
+                      <Table.Cell>89.10</Table.Cell>
+                      <Table.Cell>CREDIT CARD</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="3">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>CO-PAYMENT</Table.Cell>
+                      <Table.Cell>89.10</Table.Cell>
+                      <Table.Cell>CREDIT CARD</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="4">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>CO-PAYMENT</Table.Cell>
+                      <Table.Cell>89.10</Table.Cell>
+                      <Table.Cell>CREDIT CARD</Table.Cell>
+                    </Table.Row>
+                  </Table.Body>
+                </Table>
+              </Card.Body>
+            </Card>
+
+            {/* Statements */}
+            <Card css={{ marginBottom: 10 }}>
+              <Card.Header css={{ padding: "$xs $sm" }}>
+                <Text b style={{ color: "#071236" }}>
+                  Statements
+                </Text>
+              </Card.Header>
+              <Card.Divider />
+              <Card.Body className="visits" css={{ padding: 0 }}>
+                <Table
+                  striped
+                  sticked
+                  lined
+                  compact
+                  shadow={false}
+                  borderWeight={0}
+                  css={{
+                    height: "auto",
+                    minWidth: "100%",
+                    paddingTop: 10,
+                  }}
+                >
+                  <Table.Header>
+                    <Table.Column>Date</Table.Column>
+                    <Table.Column>INVOICE</Table.Column>
+                    <Table.Column>CHARGED</Table.Column>
+                    <Table.Column>OUTSTANDING</Table.Column>
+                  </Table.Header>
+                  <Table.Body>
+                    <Table.Row key="1">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>514792</Table.Cell>
+                      <Table.Cell>99.99</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="2">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>514792</Table.Cell>
+                      <Table.Cell>99.99</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="3">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>514792</Table.Cell>
+                      <Table.Cell>99.99</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                    <Table.Row key="4">
+                      <Table.Cell>01/16/2012</Table.Cell>
+                      <Table.Cell>514792</Table.Cell>
+                      <Table.Cell>99.99</Table.Cell>
+                      <Table.Cell>00.00</Table.Cell>
+                    </Table.Row>
+                  </Table.Body>
+                </Table>
+              </Card.Body>
+            </Card>
+          </div>
         </div>
       </div>
     </section>
