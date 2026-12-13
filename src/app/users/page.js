@@ -16,6 +16,9 @@ import {
 import { styled } from "@mui/system";
 import React, { useState } from "react";
 import { BiEdit } from "react-icons/bi";
+import PatientDocs from "../components/PatientDocs";
+import PatientImaging from "../components/PatientImaging";
+import PatientLabs from "../components/PatientLabs";
 import PatientSummary from "../components/PatientSummary";
 
 const MetallicGlossyHeader = styled(Card.Header)`
@@ -38,6 +41,9 @@ const MetallicGlossyHeader = styled(Card.Header)`
 
 const TABS = [
   { id: "summary", label: "Summary" },
+  { id: "docs", label: "Docs" },
+  { id: "labs", label: "Labs" },
+  { id: "imaging", label: "Imaging" },
   { id: "billing", label: "Billing" },
 ];
 
@@ -166,7 +172,7 @@ export default function Users() {
           <div
             role="tablist"
             aria-label="Patient record"
-            className="mb-3 inline-flex overflow-hidden rounded-lg bg-white shadow"
+            className="mb-3 inline-flex max-w-full flex-wrap overflow-hidden rounded-lg bg-white shadow"
           >
             {TABS.map(({ id, label }) => (
               <button
@@ -177,7 +183,7 @@ export default function Users() {
                 aria-selected={activeTab === id}
                 aria-controls={`${id}-panel`}
                 onClick={() => setActiveTab(id)}
-                className={`px-8 py-2 text-sm font-semibold ${
+                className={`px-6 py-2 text-sm font-semibold ${
                   activeTab === id
                     ? "bg-teal-700 text-white"
                     : "text-gray-600 hover:bg-gray-100"
@@ -195,6 +201,33 @@ export default function Users() {
             hidden={activeTab !== "summary"}
           >
             <PatientSummary />
+          </div>
+
+          <div
+            role="tabpanel"
+            id="docs-panel"
+            aria-labelledby="docs-tab"
+            hidden={activeTab !== "docs"}
+          >
+            <PatientDocs />
+          </div>
+
+          <div
+            role="tabpanel"
+            id="labs-panel"
+            aria-labelledby="labs-tab"
+            hidden={activeTab !== "labs"}
+          >
+            <PatientLabs />
+          </div>
+
+          <div
+            role="tabpanel"
+            id="imaging-panel"
+            aria-labelledby="imaging-tab"
+            hidden={activeTab !== "imaging"}
+          >
+            <PatientImaging />
           </div>
 
           <div
