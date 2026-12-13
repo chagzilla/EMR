@@ -155,6 +155,62 @@ export default function Users() {
           </Card>
         </div>
         <div className="col-span-2">
+          {/* Patient Coverage */}
+          <Card css={{ marginBottom: 10 }}>
+            <Card.Header css={{ padding: "$xs $sm" }}>
+              <Text b style={{ color: "#071236" }}>
+                Patient Coverage
+              </Text>
+            </Card.Header>
+            <Card.Divider />
+            <Card.Body css={{ padding: "$xs $sm" }}>
+              <div className="p-1 text-xs">
+                <span className="font-semibold text-teal-700">
+                  Jessica Taylor
+                </span>
+                <span className="text-gray-400">
+                  {" "}
+                  - Patient is the guarantor
+                </span>
+              </div>
+              <div className="flex flex-wrap justify-between gap-x-4 p-1 text-xs">
+                <span className="font-semibold text-teal-700">
+                  Epic Us Healthcare - Point Of Service
+                </span>
+                <span className="text-gray-400">
+                  Effective from{" "}
+                  <span className="text-gray-600 font-semibold">1/1/2012</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 text-xs">
+                <div className="flex justify-between p-1">
+                  <label className="text-gray-400">Phone:</label>
+                  <p className="text-gray-600 font-semibold">608-555-9000</p>
+                </div>
+                <div className="flex justify-between p-1">
+                  <label className="text-gray-400">Fax:</label>
+                  <p className="text-gray-600 font-semibold">608-555-9500</p>
+                </div>
+                <div className="flex justify-between p-1">
+                  <label className="text-gray-400">Group:</label>
+                  <p className="text-gray-600 font-semibold">Gold</p>
+                </div>
+                <div className="flex justify-between p-1">
+                  <label className="text-gray-400">Group #:</label>
+                  <p className="text-gray-600 font-semibold">1500</p>
+                </div>
+                <div className="flex justify-between p-1">
+                  <label className="text-gray-400">Subscriber:</label>
+                  <p className="text-gray-600 font-semibold">Jessica Taylor</p>
+                </div>
+                <div className="flex justify-between p-1">
+                  <label className="text-gray-400">Subscriber #:</label>
+                  <p className="text-gray-600 font-semibold">12398987</p>
+                </div>
+              </div>
+            </Card.Body>
+          </Card>
+
           {/* Visits */}
           <Card css={{ marginBottom: 10 }}>
             <Card.Header css={{ padding: "$xs $sm" }}>
