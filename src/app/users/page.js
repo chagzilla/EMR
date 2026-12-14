@@ -170,8 +170,14 @@ export default function Users() {
             </Card.Header>
             <Card.Body css={{ pt: 0 }}>
               <div className="flex justify-between p-1 text-xs">
-                <label className="text-gray-400">Check-up: </label>
+                <label className="text-gray-400">Follow-up: </label>
                 <p className="text-gray-600 font-semibold">Dr. Laura Adams</p>
+              </div>
+              <div className="flex justify-between gap-2 p-1 text-xs">
+                <label className="text-gray-400">Follow-up Reason: </label>
+                <p className="text-right text-gray-600 font-semibold">
+                  Low hemoglobin
+                </p>
               </div>
               <div className="flex justify-between p-1 text-xs">
                 <label className="text-gray-400">Date: </label>

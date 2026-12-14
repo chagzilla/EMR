@@ -1,4 +1,5 @@
 import React from "react";
+import CareTeamCard from "./CareTeamCard";
 import { DetailRow, Item, Subheading, SummaryCard } from "./SummaryCard";
 
 const vitals = [
@@ -78,6 +79,10 @@ export default function PatientSummary() {
         <DetailRow label="Relationship" value="Spouse" />
         <DetailRow label="Phone Number" value="(862) 555-0142" />
       </SummaryCard>
+
+      <div className="xl:col-span-2">
+        <CareTeamCard />
+      </div>
     </div>
   );
 }
