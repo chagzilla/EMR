@@ -144,6 +144,17 @@ export default function PatientLabs() {
           <DetailRow key={date} label={date} value={`${value.toFixed(2)} ${UNIT}`} />
         ))}
       </SummaryCard>
+
+      <div
+        id="blood-type-card"
+        tabIndex={-1}
+        className="rounded-2xl outline-none focus:ring-2 focus:ring-teal-700 xl:col-span-2"
+      >
+        <SummaryCard title="Blood Type" badge={null}>
+          <DetailRow label="Blood Type" value="B-" />
+          <DetailRow label="Blood Type Screen Date" value="Feb 10, 2023" />
+        </SummaryCard>
+      </div>
     </div>
   );
 }

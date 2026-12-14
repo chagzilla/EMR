@@ -72,6 +72,12 @@ export default function PatientSummary() {
         <DetailRow label="CC" value="Not feeling well" />
         <DetailRow label="Dx" value="Not recorded" />
       </SummaryCard>
+
+      <SummaryCard title="Emergency Contact" badge={null}>
+        <DetailRow label="Full Name" value="Michael Taylor" />
+        <DetailRow label="Relationship" value="Spouse" />
+        <DetailRow label="Phone Number" value="(862) 555-0142" />
+      </SummaryCard>
     </div>
   );
 }

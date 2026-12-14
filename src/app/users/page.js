@@ -15,6 +15,7 @@ import {
 } from "@nextui-org/react";
 import { styled } from "@mui/system";
 import React, { useState } from "react";
+import { flushSync } from "react-dom";
 import { BiEdit } from "react-icons/bi";
 import PatientDocs from "../components/PatientDocs";
 import PatientImaging from "../components/PatientImaging";
@@ -50,6 +51,14 @@ const TABS = [
 export default function Users() {
   const [activeTab, setActiveTab] = useState("summary");
 
+  const showBloodType = () => {
+    // Render the Labs tab first, since a hidden card can't be scrolled to.
+    flushSync(() => setActiveTab("labs"));
+    const card = document.getElementById("blood-type-card");
+    card?.focus({ preventScroll: true });
+    card?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
   return (
     <section className="p-2">
       <div className="grid gap-3 grid-cols-1 md:grid-cols-4">
@@ -77,14 +86,19 @@ export default function Users() {
                 <span className="text-xs text-gray-400">Female, 45 years</span>
               </div>
               <div className="grid grid-cols-3 justify-items-center pt-5">
-                <div className="flex flex-col">
+                <button
+                  type="button"
+                  onClick={showBloodType}
+                  title="View blood type in Labs"
+                  className="flex flex-col items-start rounded text-left hover:underline"
+                >
                   <span className="font-semibold text-xs text-teal-700">
                     Blood
                   </span>
-                  <span className="font-semibold text-sm text-gray-600">
+                  <span className="font-semibold text-sm text-gray-600 underline decoration-teal-700 underline-offset-2">
                     -B
                   </span>
-                </div>
+                </button>
                 <div className="flex flex-col">
                   <span className="font-semibold text-xs text-teal-700">
                     Height
@@ -124,9 +138,11 @@ export default function Users() {
                 <Spacer />
                 <Divider />
                 <Spacer />
-                <div className="flex justify-between p-1">
-                  <label className="text-gray-400">Doctor:</label>
-                  <p className="text-gray-600 font-semibold">Dr. Jane Doe</p>
+                <div className="flex justify-between gap-2 p-1">
+                  <label className="text-gray-400">Primary Care Physician:</label>
+                  <p className="whitespace-nowrap text-gray-600 font-semibold">
+                    Dr. Jane Doe
+                  </p>
                 </div>
                 <div className="flex justify-between p-1">
                   <label className="text-gray-400">Insurance:</label>

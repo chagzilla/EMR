@@ -20,7 +20,7 @@ export default function PatientDocs() {
         <DetailRow label="Status" value="Remission period" />
       </SummaryCard>
 
-      <SummaryCard title="Doctor's Notes" badge="24 entries">
+      <SummaryCard title="Provider's Notes" badge="24 entries">
         <Subheading>Notes from the care team</Subheading>
       </SummaryCard>
 
